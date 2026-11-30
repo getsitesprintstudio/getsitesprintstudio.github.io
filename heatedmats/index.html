@@ -84,6 +84,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,21,38,.97);backdrop-f
 @media(max-width:960px){.pkgs{grid-template-columns:1fr 1fr}.pkg.wide{grid-column:span 2}}
 @media(max-width:620px){.pkgs{grid-template-columns:1fr}.pkg.wide{grid-column:span 1;grid-template-columns:1fr}}
 .pkg-note{margin-top:26px;font-size:16.5px;text-align:center}
+.pkg .get{font-size:15.5px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.pkg .get b{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#c47f0a;margin-bottom:4px}
+.pkg.hot .get{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#dbe5f3}
+
+/* Fit */
+#fit{background:var(--paper)}
+.fit-list{list-style:none;margin-top:30px;max-width:840px}
+.fit-list li{padding:14px 0 14px 34px;position:relative;font-size:17.5px;border-bottom:1px solid var(--line)}
+.fit-list li:last-child{border-bottom:none}
+.fit-list li::before{content:"✓";position:absolute;left:2px;color:#c47f0a;font-weight:800}
 
 /* Why */
 #why{background:var(--navy);color:#c9d4e6}
@@ -199,6 +209,7 @@ footer .terms{margin-top:14px;font-size:14.5px;color:#7e8fae;max-width:720px}
         <div class="price">$399</div>
         <div class="per">for the season</div>
         <p>Mats on your front walkway, your steps, and at your door. The ground you walk on every day, kept clear.</p>
+        <div class="get"><b>What you get</b>Three walkway mats, each 5 feet long — together they cover up to 15 feet of walkway — plus step mats for up to 3 steps.</div>
         <div class="dep">$200 refundable deposit</div>
         <button class="btn" onclick="pickPkg('Walkway & Steps — $399/season')">Order Walkway &amp; Steps</button>
       </div>
@@ -207,6 +218,7 @@ footer .terms{margin-top:14px;font-size:14.5px;color:#7e8fae;max-width:720px}
         <div class="price">$899</div>
         <div class="per">for the season</div>
         <p>Two heated mats, placed right where your tires go. Drive out in the morning without shoveling first.</p>
+        <div class="get"><b>What you get</b>Two mats, each 10 feet long and 2 feet wide — one under each tire track.</div>
         <div class="dep">$500 refundable deposit</div>
         <button class="btn" onclick="pickPkg('Driveway — $899/season')">Order Driveway</button>
       </div>
@@ -216,6 +228,7 @@ footer .terms{margin-top:14px;font-size:14.5px;color:#7e8fae;max-width:720px}
         <div class="price">$1,299</div>
         <div class="per">for the season — or $279 a month, Nov–Mar</div>
         <p>Driveway, walkway, steps, and entrance. Your whole property, covered all winter.</p>
+        <div class="get"><b>What you get</b>The driveway pair, the walkway mats, and the step mats — your whole path from street to door.</div>
         <div class="dep">$500 refundable deposit</div>
         <button class="btn" onclick="pickPkg('Full Property — $1,299/season (or $279/mo)')">Order Full Property</button>
       </div>
@@ -224,6 +237,7 @@ footer .terms{margin-top:14px;font-size:14.5px;color:#7e8fae;max-width:720px}
         <div class="price">From $599</div>
         <div class="per">for the season</div>
         <p>Mats at your entrance and walkway. For stores, offices, and churches. The ground your customers walk on, kept clear.</p>
+        <div class="get"><b>What you get</b>One heavy-duty entrance mat, sized to your doorway — we measure first and bring the length that fits.</div>
         <div class="dep">$200 refundable deposit</div>
         <button class="btn" onclick="pickPkg('Business Entrance — from $599/season')">Order Business Entrance</button>
       </div>
@@ -232,11 +246,24 @@ footer .terms{margin-top:14px;font-size:14.5px;color:#7e8fae;max-width:720px}
           <h3>Per-Storm Placement</h3>
           <div class="price" style="font-size:34px">$199 <span style="font-size:19px;font-weight:600">walkway</span> · $349 <span style="font-size:19px;font-weight:600">driveway</span></div>
           <p style="margin-top:8px">No season package? We place mats when ice is forecast and pick them up after the storm. You pay per storm.</p>
+          <p style="margin-top:8px"><strong>What you get:</strong> Same mats as the season packages, placed for one storm and picked up after.</p>
         </div>
         <button class="btn" onclick="pickPkg('Per-Storm Placement — $199 walkway / $349 driveway')">Order Per-Storm</button>
       </div>
     </div>
     <p class="pkg-note fade">The deposit comes back in full when the mats come back undamaged. Cancel before we place your mats and everything you paid comes back.</p>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <div class="kicker fade">Sizing</div>
+    <h2 class="fade">Will it fit my place?</h2>
+    <ul class="fit-list">
+      <li class="fade">Walkway mats join end to end, so a longer walkway just takes more mats. The standard package covers up to 15 feet.</li>
+      <li class="fade">Driveway mats cover your tire tracks, which is where your car actually needs grip.</li>
+      <li class="fade">If your walkway is longer than 15 feet or your driveway is extra long, just tell us in the order form notes. We will price the extra mats before you pay anything.</li>
+    </ul>
   </div>
 </section>
 
