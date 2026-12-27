@@ -718,7 +718,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 
 <section id="packages"><div class="bignum">02</div><div class="wrap">
 <div class="kicker">Detail Packages</div><h2>Pick Your <span class="serif">Detail</span></h2>
-<p class="sub">Two levels, one standard: done right, at your place, on your schedule.</p>
+<p class="sub">Three levels, one standard: done right, at your place, on your schedule.</p>
 <div class="pkgs">
 <div class="pkg reveal"><h3>Maintenance Detail</h3><ul><li>Hand wash with spot-free rinse</li>
 <li>Dried with soft microfiber towels</li>
@@ -730,6 +730,20 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <li>Hi-gloss tire dressing</li></ul>
 <div class="pkg-prices"><span>Car <b>$125</b></span><span>SUV <b>$150</b></span><span>Truck <b>$175</b></span></div>
 <p class="pkg-more">The full upkeep visit, done properly: a hand wash with a spot-free rinse so nothing dries on the paint, wheels and tires cleaned and dressed, every window inside and out, a full interior vacuum, dash, console and door jambs wiped down, and a spray sealant top-up that keeps the shine and protection alive between big details. It is the same visit monthly plan members get — book it once, or let the plan handle it for you.</p><a class="btn" href="#book">Book This Detail</a></div>
+<div class="pkg reveal"><h3>Platinum Detail</h3><ul><li>Thorough exterior hand wash</li>
+<li>Bug detail — chemical removal of bug remains</li>
+<li>Road tar, sap &amp; bird dropping removal</li>
+<li>Door jamb and protection detail</li>
+<li>Wheel, tire &amp; wheel well detail</li>
+<li>Spot-free rinse, dried with soft microfiber towels</li>
+<li>3-month hybrid ceramic paint protection</li>
+<li>Windows cleaned inside &amp; out</li>
+<li>Thorough interior vacuum</li>
+<li>Dashboard, door panels &amp; cup holders scrubbed and protected</li>
+<li>Buttons and grooves brush-cleaned and vacuumed</li>
+<li>Makeup removal</li>
+<li>Hi-gloss tire dressing</li></ul>
+<div class="pkg-prices"><span>Car <b>$249</b></span><span>SUV <b>$299</b></span><span>Truck <b>$349</b></span></div><a class="btn" href="#book">Book This Detail</a></div>
 <div class="pkg hot reveal"><div class="badge">Most Complete</div><h3>Diamond Detail</h3><ul><li>Complete exterior chemical decontamination wash</li>
 <li>Synthetic clay bar treatment — removes roughness, overspray &amp; contaminants</li>
 <li>Bug detail — chemical removal of bug remains</li>
@@ -925,6 +939,8 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div class="grp-label">Regular Details — clean, shine &amp; protect</div>
 <div class="pick-grid pk">
 <button type="button" class="pick" data-pkg="Maintenance Detail"><div class="ic">🧽</div><div class="t">Maintenance Detail</div><div class="d">Hand wash, wax &amp; interior tidy</div><div class="pr">Car $125 · SUV $150 · Truck $175</div></button>
+
+<button type="button" class="pick" data-pkg="Platinum Detail"><div class="ic">✨</div><div class="t">Platinum Detail</div><div class="d">3–4 hours · 3-month ceramic protection</div><div class="pr">Car $249 · SUV $299 · Truck $349</div></button>
 
 <button type="button" class="pick" data-pkg="Diamond Detail"><div class="ic">💎</div><div class="t">Diamond Detail</div><div class="d">The full treatment</div><div class="pr">Car $349 · SUV $399 · Truck $449</div></button>
 </div>
@@ -1225,6 +1241,7 @@ document.querySelectorAll('#faq details').forEach(function(d){
     if(!selDate){ alert('Pick a day first — tap the When chip above to jump to the calendar.'); return; }
     var hrs={Morning:9,Midday:12,Afternoon:15}, h=hrs[S.time]||9, dur=2;
     if(S.pkg.indexOf('Diamond')>-1) dur=5;
+    if(S.pkg.indexOf('Platinum')>-1) dur=4;
     if(S.pkg.indexOf('Maintenance Detail')>-1) dur=1;
     var st=new Date(selDate.getFullYear(),selDate.getMonth(),selDate.getDate(),h);
     var en=new Date(selDate.getFullYear(),selDate.getMonth(),selDate.getDate(),h+dur);
@@ -1254,7 +1271,7 @@ var calCur={y:nowD.getFullYear(), m:nowD.getMonth()};
 var calMin={y:calCur.y, m:calCur.m};
 var maxDate=new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()+60);
 var calMax={y:maxDate.getFullYear(), m:maxDate.getMonth()};
-var PKG_TIME={"Maintenance Detail":"About 1 hour","Diamond Detail":"4–6 hours"};
+var PKG_TIME={"Maintenance Detail":"About 1 hour","Platinum Detail":"3–4 hours","Diamond Detail":"4–6 hours"};
 function addonsTotal(){ var t=0,hf=false; document.querySelectorAll('.tgl.sel').forEach(function(x){ t+=+x.dataset.price; if(x.dataset.from==='1') hf=true; }); return {total:t, hasFrom:hf}; }
 function fmtDay(d){ return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
 function setDay(d){
@@ -1372,7 +1389,7 @@ function upd(){
 ['nm','ph','veh2'].forEach(function(id){ document.getElementById(id).addEventListener('input', upd); });
 document.querySelectorAll('.pkg .btn').forEach(function(btn){ btn.addEventListener('click', function(){
   var card=btn.closest('.pkg'); var name=card?card.querySelector('h3').textContent:'';
-  var map={'Maintenance Detail':'Maintenance Detail','Diamond Detail':'Diamond Detail'};
+  var map={'Maintenance Detail':'Maintenance Detail','Platinum Detail':'Platinum Detail','Diamond Detail':'Diamond Detail'};
   var label=null;
   Object.keys(map).forEach(function(k){ if(name.indexOf(k)>-1) label=map[k]; });
   if(!label) return;
@@ -1658,7 +1675,7 @@ document.querySelectorAll('.qday').forEach(function(b){
 
 <script>
 // Regular detail prices on the ticket + booking message (v24)
-var PKG_PRICE={"Maintenance Detail":{car:125,suv:150},"Diamond Detail":{car:349,suv:399}};
+var PKG_PRICE={"Maintenance Detail":{car:125,suv:150},"Platinum Detail":{car:249,suv:299},"Diamond Detail":{car:349,suv:399}};
 var _updP=upd;
 upd=function(){
   _updP();
