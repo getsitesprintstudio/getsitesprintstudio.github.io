@@ -793,7 +793,8 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 </div>
 <div class="cer-why"><h3>So Why Does It Cost What It Costs?</h3><p>Honest answer: you are not paying for a bottle of coating. You are paying for a full day or more of prep, machine polishing, and careful hand work — the coating itself is just the last step. Done right, you get years of protection and a car that stays glossy with simple washes. Done cheap, you get coating spread over dirty, swirled paint — and it shows.</p></div>
 </div></section>
-<section id="addons"><div class="wrap">
+<div style="text-align:center;padding:28px 16px 8px"><button type="button" id="addonsBtn" style="background:#141419;color:#fff;border:0;border-radius:999px;padding:16px 34px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit">See Add-Ons</button></div>
+<section id="addons" style="display:none"><div class="wrap">
 <div class="kicker">Add-On Services</div><h2>Take It Further</h2>
 <div class="addons">
 
@@ -1762,5 +1763,8 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
   });
  });
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('addonsBtn'),a=document.getElementById('addons');if(!b||!a)return;b.addEventListener('click',function(){var open=a.style.display!=='none';a.style.display=open?'none':'block';b.textContent=open?'See Add-Ons':'Hide Add-Ons';if(!open)a.scrollIntoView({behavior:'smooth'});});})();
 </script>
 </body></html>
