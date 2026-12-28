@@ -624,7 +624,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 @media(max-width:760px){.cer-steps{grid-template-columns:1fr}}
 </style>
 <meta name="theme-color" content="#0a1f44">
-<style>#book .board{margin-top:14px}#book h2{margin-bottom:6px}#book .bsec:first-of-type{padding-top:6px}</style></head>
+<style>#book .board{margin-top:14px}#book h2{margin-bottom:6px}#book .bsec:first-of-type{padding-top:6px}</style><style>.scent-pick.on{background:#141419!important;color:#fff!important;border-color:#141419!important;box-shadow:0 0 0 2px #c9a24b inset}</style></head>
 <body>
 <div id="loader"><div class="l-logo"><span>Mobile&nbsp;</span><span>Detail&nbsp;</span><span>Bros</span></div><div class="l-bar"><i id="lbar"></i></div><div class="l-count"><span id="lcount">0</span>%</div></div>
 <div id="cursor"></div><div class="grain"></div><div class="frame"></div><div id="progress"></div>
@@ -895,8 +895,9 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 </div>
 </div>
 
-<div class="bsec"><div class="bsec-t">Extras <span class="opt">optional — tap to add</span></div>
-<div class="toggles">
+<div class="bsec"><div class="bsec-t">Extras <span class="opt">optional</span></div>
+<button type="button" id="extrasBtn" style="background:#141419;color:#fff;border:0;border-radius:999px;padding:13px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:12px">See Add-Ons</button>
+<div class="toggles" id="extrasList" style="display:none">
 
 <button type="button" class="tgl" data-name="Leather Clean &amp; Protect" data-price="100" data-from="0">Leather Clean &amp; Protect · <span class="p">$100</span></button>
 <button type="button" class="tgl" data-name="Extreme Wheel Cleaning &amp; Protection" data-price="375" data-from="0">Extreme Wheel Cleaning &amp; Protection · <span class="p">$375</span></button>
@@ -1765,5 +1766,8 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
 </script>
 <script>
 (function(){var b=document.getElementById('addonsBtn'),a=document.getElementById('addons');if(!b||!a)return;b.addEventListener('click',function(){var open=a.style.display!=='none';a.style.display=open?'none':'block';b.textContent=open?'See Add-Ons':'Hide Add-Ons';if(!open)a.scrollIntoView({behavior:'smooth'});});})();
+</script>
+<script>
+(function(){var b=document.getElementById('extrasBtn'),a=document.getElementById('extrasList');if(!b||!a)return;b.addEventListener('click',function(){var open=a.style.display!=='none';a.style.display=open?'none':'block';b.textContent=open?'See Add-Ons':'Hide Add-Ons';});})();
 </script>
 </body></html>
