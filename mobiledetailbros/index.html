@@ -880,12 +880,8 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div id="bkStatus"></div>
 
 <div class="bsec"><div class="bsec-t">Your ride</div>
-<div class="seg" id="bkVeh">
-<button type="button" data-veh="Car">🚗 Car</button>
-<button type="button" data-veh="SUV / Truck">🛻 SUV / Truck</button>
-<button type="button" data-veh="Motorcycle">🏍️ Motorcycle</button>
-<button type="button" data-veh="Other">✦ Other</button>
-</div></div>
+<input id="vehInput" type="text" placeholder="Type your vehicle — e.g. 2022 Ford F-250" autocomplete="off" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px">
+<div id="vehClass" style="margin-top:8px;font-size:13.5px;font-weight:700;color:var(--mut)"></div></div>
 
 <div class="bsec"><div class="bsec-t">Your detail</div>
 <div class="grp-label">Regular Details — clean, shine &amp; protect</div>
@@ -1725,5 +1721,54 @@ document.getElementById('ownerGo').addEventListener('click', ownerTry);
 document.getElementById('ownerPw').addEventListener('keydown', function(e){ if(e.key==='Enter') ownerTry(); });
 document.getElementById('ownerOut').addEventListener('click', function(){ document.getElementById('ownerPanel').style.display='none'; document.getElementById('ownerPw').value=''; document.getElementById('ownerModal').style.display='none'; });
 document.getElementById('ownerModal').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+</script>
+<script>
+(function(){
+var FULL_TRUCK=['f-250','f250','f-350','f350','f-450','raptor','silverado 2500','sierra 2500','ram 2500','ram 3500','2500hd','3500hd','super duty','titan xd','f-150','f150','silverado','sierra','ram 1500','tundra','titan'];
+var MID_TRUCK=['tacoma','colorado','canyon','ranger','frontier','gladiator','maverick','ridgeline','santa cruz'];
+var FULL_SUV=['suburban','navigator','escalade','tahoe','yukon','expedition','sequoia','armada','wagoneer','land cruiser','gls','x7','range rover','qx80','durango','atlas','palisade','telluride','pilot','highlander','traverse','acadia','explorer','aviator','qx60','mdx','gle','x5','cayenne'];
+var MID_SUV=['rav4','cr-v','crv','model y','model x','rogue','equinox','escape','tucson','santa fe','sportage','sorento','cx-5','cx5','cx-50','forester','outback','wrangler','bronco','4runner','cherokee','compass','trailblazer','trax','kicks','hr-v','crosstrek','ascent','pathfinder','murano','edge','blazer','terrain','xt5','xt4','rx ','nx ','macan','q5','q7','x3','x1','glc','gla','seltos','kona','venue','soul','cx-30','cx30','k5','sonata'];
+var MOTO=['motorcycle','harley','bobber','sportster','gsx','ninja','cbr','yzf','ducati','indian scout'];
+function has(v,list){for(var i=0;i<list.length;i++){if(v.indexOf(list[i])>=0)return true}return false}
+function classify(raw){
+ var v=' '+raw.toLowerCase().trim()+' ';
+ if(!raw.trim())return null;
+ if(has(v,MOTO))return{label:'Motorcycle',tier:'car'};
+ if(has(v,FULL_TRUCK))return{label:'Full-Size Truck',tier:'truck'};
+ if(has(v,MID_TRUCK))return{label:'Midsize Truck',tier:'suv'};
+ if(has(v,FULL_SUV))return{label:'Full-Size SUV',tier:'truck'};
+ if(has(v,MID_SUV))return{label:'Midsize SUV',tier:'suv'};
+ if(/truck|pickup/.test(v))return{label:'Truck',tier:'truck'};
+ if(/suv|crossover/.test(v))return{label:'SUV',tier:'suv'};
+ return{label:'Car',tier:'car'};
+}
+var input=document.getElementById('vehInput'), out=document.getElementById('vehClass');
+if(!input)return;
+input.addEventListener('input',function(){
+ var c=classify(input.value);
+ if(!c){out.textContent='';window._vehTier=null;if(typeof S!=='undefined'){S.veh=''}return}
+ window._vehTier=c.tier; window._vehLabel=c.label;
+ if(typeof S!=='undefined'){S.veh=input.value.trim()+' ('+c.label+')'}
+ out.textContent='Priced as: '+c.label;
+ if(typeof upd==='function')upd();
+});
+var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175},'Platinum Detail':{car:249,suv:299,truck:349},'Diamond Detail':{car:349,suv:399,truck:449}};
+var prevUpd=window.upd;
+if(typeof prevUpd==='function'){
+ window.upd=function(){
+  prevUpd();
+  var pp=PRICES[typeof S!=='undefined'?S.pkg:null];
+  if(pp&&window._vehTier){
+   var price=pp[window._vehTier];
+   var st=document.getElementById('sumText');
+   if(st){
+    var lines=st.textContent.split('\n').filter(function(l){return l.indexOf('Detail price:')!==0});
+    lines.push('Detail price: $'+price+' ('+(window._vehLabel||'')+')');
+    st.textContent=lines.join('\n');
+   }
+  }
+ };
+}
+})();
 </script>
 </body></html>
