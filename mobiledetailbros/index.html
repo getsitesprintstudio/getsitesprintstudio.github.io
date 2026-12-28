@@ -770,7 +770,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <h2>Maintain Your Vehicle <span class="serif">Every Two Weeks</span></h2>
 <p class="sub" style="margin-left:auto;margin-right:auto">The whole point of detailing every two weeks is to keep your vehicle looking brand new, as fresh as possible, all the time. Pick your vehicle and your day, and we keep it on the schedule.</p>
 <div class="promo-prices"><span>Car <b>from $125</b>/mo</span><span>SUV <b>from $150</b>/mo</span><span>Full-Size Truck <b>from $175</b>/mo</span></div>
-<a class="btn" href="#monthly" style="font-size:16.5px;padding:16px 30px">Build My Monthly Plan</a>
+<a class="btn" href="#monthly" style="font-size:16.5px;padding:16px 30px">Build My Maintenance Plan</a>
 </div></div></section>
 
 
@@ -951,8 +951,8 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 
 
 <section id="monthly"><div class="wrap">
-<div class="kicker">Maintenance Plans</div><h2>Monthly <span class="serif">Maintenance</span></h2>
-<p class="sub">Keep it clean month after month without thinking about it. Pick your vehicle and how many maintenance details you want each month — the monthly price updates as you tap. Pause or cancel anytime.</p>
+<div class="kicker">Maintenance Plans</div><h2>Maintenance <span class="serif">Every Two Weeks</span></h2>
+<p class="sub">Keep your vehicle looking brand new, as fresh as possible, all the time. Pick your vehicle and your day — detailed every two weeks. Pause or cancel anytime.</p>
 <div class="maint-card">
 <div class="maint-badge">★ Most Popular</div>
 <div class="qblock"><div class="q-t">Your vehicle</div>
@@ -961,12 +961,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <button type="button" class="mchip msize" data-size="SUV">SUV — $150 per visit</button>
 <button type="button" class="mchip msize" data-size="Full-Size Truck">Full-Size Truck — $175 per visit</button>
 </div></div>
-<div class="qblock"><div class="q-t">Details per month</div>
-<div class="qopts">
-<button type="button" class="mchip mfrq sel" data-f="1">1× a month</button>
-<button type="button" class="mchip mfrq" data-f="2">2× a month</button>
-<button type="button" class="mchip mfrq" data-f="4">4× a month</button>
-</div></div>
+
 <div class="qblock"><div class="q-t">Pick your day</div>
 <div class="qopts">
 <button type="button" class="mchip mday" data-dow="1">Mondays</button>
@@ -1544,7 +1539,7 @@ document.getElementById('sendBtn').addEventListener('click', function(){
 // Monthly maintenance plans (v22) — prices set by Peter
 var MAINT_PRICE={"Car":125,"SUV":150,"Full-Size Truck":175};
 var MAINT_VEH={"Car":"Car","SUV":"SUV / Truck","Full-Size Truck":"SUV / Truck"};
-var MSEL={size:"Car",freq:1,day:-1,dayName:""};
+var MSEL={size:"Car",freq:2,day:-1,dayName:""};
 var _mtCur=125;
 function maintUpd(){
   var pv=MAINT_PRICE[MSEL.size];
@@ -1553,7 +1548,7 @@ function maintUpd(){
   var el=document.getElementById('mtMo'), t0=null;
   function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/450); var v=Math.round(from+(target-from)*p); el.innerHTML="$"+v+"<span>/month</span>"; if(p<1) requestAnimationFrame(step); }
   requestAnimationFrame(step);
-  document.getElementById('mtSummary').textContent="Your plan: "+MSEL.size+" · "+MSEL.freq+"× a month"+(MSEL.dayName?(" · on "+MSEL.dayName):" · tap a day above")+" · $"+target+"/month";
+  document.getElementById('mtSummary').textContent="Your plan: "+MSEL.size+" · "+MSEL.freq+"× a month"+(MSEL.dayName?(" · on "+MSEL.dayName):" · tap a day above")+" · $"+target+" every two weeks";
 }
 document.querySelectorAll('.msize').forEach(function(ch){ ch.addEventListener('click', function(){
   document.querySelectorAll('.msize').forEach(function(x){ x.classList.remove('sel'); });
