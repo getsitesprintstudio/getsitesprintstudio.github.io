@@ -885,7 +885,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div class="bsec"><div class="bsec-t">Your detail</div>
 <div class="grp-label">Regular Details — clean, shine &amp; protect</div>
 <div class="pick-grid pk">
-<button type="button" class="pick" data-pkg="Maintenance Detail"><div class="ic">🧽</div><div class="t">Maintenance Detail</div><div class="d">Hand wash &amp; interior tidy</div><div class="pr">$106–$149</div></button>
+<button type="button" class="pick" data-pkg="Maintenance Detail"><div class="ic">🧽</div><div class="t">Maintenance Detail</div><div class="d">1–2.5 hours · Hand wash &amp; interior tidy</div><div class="pr">$106–$149</div></button>
 
 <button type="button" class="pick" data-pkg="Platinum Detail"><div class="ic">✨</div><div class="t">Platinum Detail</div><div class="d">3–5 hours · 3-month ceramic protection</div><div class="pr">$249–$349</div></button>
 
@@ -1221,7 +1221,7 @@ var calCur={y:nowD.getFullYear(), m:nowD.getMonth()};
 var calMin={y:calCur.y, m:calCur.m};
 var maxDate=new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()+60);
 var calMax={y:maxDate.getFullYear(), m:maxDate.getMonth()};
-var PKG_TIME={"Maintenance Detail":"About 1 hour","Platinum Detail":"3–5 hours","Diamond Detail":"4–6 hours"};
+var PKG_TIME={"Maintenance Detail":"1–2.5 hours","Platinum Detail":"3–5 hours","Diamond Detail":"4–6 hours"};
 function addonsTotal(){ var t=0,hf=false; document.querySelectorAll('.tgl.sel').forEach(function(x){ t+=+x.dataset.price; if(x.dataset.from==='1') hf=true; }); return {total:t, hasFrom:hf}; }
 function fmtDay(d){ return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
 function setDay(d){
