@@ -1496,9 +1496,9 @@ function maintUpd(){
   document.getElementById('mtPer').textContent="$"+pv+" per visit · "+MSEL.size;
   var target=pv*MSEL.freq, from=_mtCur; _mtCur=target;
   var el=document.getElementById('mtMo'), t0=null;
-  function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/450); var v=Math.round(from+(target-from)*p); el.innerHTML="$"+v+"<span></span>"; if(p<1) requestAnimationFrame(step); }
+  function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/450); var v=Math.round(from+(target-from)*p); el.innerHTML="$"+v+"<span>/month</span>"; if(p<1) requestAnimationFrame(step); }
   requestAnimationFrame(step);
-  document.getElementById('mtSummary').textContent="Your plan: "+MSEL.size+" · "+MSEL.freq+"× every two weeks"+(MSEL.dayName?(" · on "+MSEL.dayName):" · tap a day above")+" · $"+target+" per visit";
+  document.getElementById('mtSummary').textContent="Your plan: "+MSEL.size+" · "+MSEL.freq+"× every two weeks"+(MSEL.dayName?(" · on "+MSEL.dayName):" · tap a day above")+" · $"+pv+" per visit · $"+target+"/month";
 }
 document.querySelectorAll('.msize').forEach(function(ch){ ch.addEventListener('click', function(){
   document.querySelectorAll('.msize').forEach(function(x){ x.classList.remove('sel'); });
@@ -1520,7 +1520,7 @@ document.getElementById('mtBook').addEventListener('click', function(){
   document.querySelectorAll('#board [data-pkg]').forEach(function(x){ x.classList.remove('sel'); });
   document.querySelectorAll('.tgl.sel').forEach(function(t){ t.classList.remove('sel'); });
   S.addons=[]; if(typeof addonBarUpd==='function') addonBarUpd();
-  S.pkg="Monthly Maintenance — "+MSEL.size+" — "+MSEL.freq+"×";
+  S.pkg="Maintenance Every Two Weeks — "+MSEL.size+" — "+MSEL.freq+"×";
   window._maintDay=MSEL.dayName||"";
   upd();
   if(MSEL.day>=0){
@@ -1533,7 +1533,7 @@ document.getElementById('mtBook').addEventListener('click', function(){
 var _updM=upd;
 upd=function(){
   _updM();
-  if(S.pkg&&S.pkg.indexOf('Monthly Maintenance')===0){
+  if(S.pkg&&S.pkg.indexOf('Maintenance Every Two Weeks')===0){
     var parts=S.pkg.split(' — ');
     var size=parts[1]||'', fm=(parts[2]||'').match(/(\d+)×/);
     var f=fm?+fm[1]:1, pv=MAINT_PRICE[size];
