@@ -918,7 +918,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div id="addonBar"></div>
 </div>
 
-<div class="bsec"><div class="bsec-t">Free scent <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></div>
+<div class="bsec"><div class="bsec-t" style="color:#141419">Complimentary scents</div>
 <div class="pick-grid" id="scentGrid">
 <button type="button" class="pick scent-pick" style="color:#141419;font-size:16px" data-scent="New Car"><b>New Car</b></button>
 <button type="button" class="pick scent-pick" style="color:#141419;font-size:16px" data-scent="Black Ice"><b>Black Ice</b></button>
@@ -1768,7 +1768,7 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
    document.querySelectorAll('.scent-pick').forEach(function(x){x.classList.remove('on')});
    b.classList.add('on'); window._scent=b.dataset.scent;
    var st=document.getElementById('sumText');
-   if(st){var lines=st.textContent.split('\n').filter(function(l){return l.indexOf('Free scent:')!==0});lines.push('Free scent: '+window._scent);st.textContent=lines.join('\n');}
+   if(st){var lines=st.textContent.split('\n').filter(function(l){return l.indexOf('Free scent:')!==0});lines.push('Complimentary scent: '+window._scent);st.textContent=lines.join('\n');}
   });
  });
 })();
