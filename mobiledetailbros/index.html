@@ -908,6 +908,13 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div id="addonBar"></div>
 </div>
 
+<div class="bsec"><div class="bsec-t">Free scent <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></div>
+<div class="pick-grid" id="scentGrid">
+<button type="button" class="pick scent-pick" data-scent="New Car"><b>New Car</b></button>
+<button type="button" class="pick scent-pick" data-scent="Black Ice"><b>Black Ice</b></button>
+<button type="button" class="pick scent-pick" data-scent="Vanilla"><b>Vanilla</b></button>
+<button type="button" class="pick scent-pick" data-scent="No scent"><b>No scent</b></button>
+</div></div>
 <div class="bsec"><div class="bsec-t">Pick a day</div>
 <div id="quickDays"></div>
 <button type="button" class="btn ghost" id="moreDates" style="margin-top:12px">📅 More dates</button>
@@ -1742,6 +1749,18 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
  var vi=document.getElementById('vehInput');
  if(vi)vi.addEventListener('input',function(){setTimeout(show,60);});
  setInterval(show,1200);
+})();
+</script>
+<script>
+(function(){
+ document.querySelectorAll('.scent-pick').forEach(function(b){
+  b.addEventListener('click',function(){
+   document.querySelectorAll('.scent-pick').forEach(function(x){x.classList.remove('on')});
+   b.classList.add('on'); window._scent=b.dataset.scent;
+   var st=document.getElementById('sumText');
+   if(st){var lines=st.textContent.split('\n').filter(function(l){return l.indexOf('Free scent:')!==0});lines.push('Free scent: '+window._scent);st.textContent=lines.join('\n');}
+  });
+ });
 })();
 </script>
 </body></html>
