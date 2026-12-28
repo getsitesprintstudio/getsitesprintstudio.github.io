@@ -1676,6 +1676,7 @@ document.getElementById('ownerModal').addEventListener('click', function(e){ if(
 </script>
 <script>
 (function(){
+var XL=['f-250','f250','f-350','f350','f-450','f450','f-550','silverado 2500','silverado 3500','sierra 2500','sierra 3500','ram 2500','ram 3500','2500hd','3500hd','2500 hd','3500 hd','super duty','dually','titan xd','excursion','hummer','sprinter','transit van','promaster'];
 var FULL_TRUCK=['f-250','f250','f-350','f350','f-450','raptor','silverado 2500','sierra 2500','ram 2500','ram 3500','2500hd','3500hd','super duty','titan xd','f-150','f150','silverado','sierra','ram 1500','tundra','titan'];
 var MID_TRUCK=['tacoma','colorado','canyon','ranger','frontier','gladiator','maverick','ridgeline','santa cruz'];
 var FULL_SUV=['suburban','navigator','escalade','tahoe','yukon','expedition','sequoia','armada','wagoneer','land cruiser','gls','x7','range rover','qx80','durango','atlas','palisade','telluride','pilot','highlander','traverse','acadia','explorer','aviator','qx60','mdx','gle','x5','cayenne'];
@@ -1686,6 +1687,7 @@ function classify(raw){
  var v=' '+raw.toLowerCase().trim()+' ';
  if(!raw.trim())return null;
  if(has(v,MOTO))return{label:'Motorcycle',tier:'car'};
+ if(has(v,XL))return{label:'Extra Large Vehicle',tier:'xl'};
  if(has(v,FULL_TRUCK))return{label:'Full-Size Truck',tier:'truck'};
  if(has(v,MID_TRUCK))return{label:'Midsize Truck',tier:'suv'};
  if(has(v,FULL_SUV))return{label:'Full-Size SUV',tier:'truck'};
@@ -1704,7 +1706,7 @@ input.addEventListener('input',function(){
  out.textContent='Priced as: '+c.label;
  if(typeof upd==='function')upd();
 });
-var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175},'Platinum Detail':{car:249,suv:299,truck:349},'Diamond Detail':{car:349,suv:399,truck:449}};
+var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175,xl:210},'Platinum Detail':{car:249,suv:299,truck:349,xl:419},'Diamond Detail':{car:349,suv:399,truck:449,xl:539}};
 var prevUpd=window.upd;
 if(typeof prevUpd==='function'){
  window.upd=function(){
@@ -1735,7 +1737,7 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
 </script>
 <script>
 (function(){
- var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175},'Platinum Detail':{car:249,suv:299,truck:349},'Diamond Detail':{car:349,suv:399,truck:449}};
+ var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175,xl:210},'Platinum Detail':{car:249,suv:299,truck:349,xl:419},'Diamond Detail':{car:349,suv:399,truck:449,xl:539}};
  function show(){
   var pp=PRICES[typeof S!=='undefined'?S.pkg:null];
   var st=document.getElementById('sumText');
