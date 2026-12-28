@@ -1726,4 +1726,21 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
  }
 },true);
 </script>
+<script>
+(function(){
+ var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175},'Platinum Detail':{car:249,suv:299,truck:349},'Diamond Detail':{car:349,suv:399,truck:449}};
+ function show(){
+  var pp=PRICES[typeof S!=='undefined'?S.pkg:null];
+  var st=document.getElementById('sumText');
+  if(!st)return;
+  var lines=st.textContent.split('\n').filter(function(l){return l.indexOf('Detail price:')!==0});
+  if(pp&&window._vehTier){lines.push('Detail price: $'+pp[window._vehTier]+' ('+(window._vehLabel||'')+')');}
+  st.textContent=lines.join('\n');
+ }
+ document.addEventListener('click',function(){setTimeout(show,60);setTimeout(show,300);});
+ var vi=document.getElementById('vehInput');
+ if(vi)vi.addEventListener('input',function(){setTimeout(show,60);});
+ setInterval(show,1200);
+})();
+</script>
 </body></html>
