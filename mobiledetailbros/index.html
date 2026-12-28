@@ -790,7 +790,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <section class="promo-sec"><div class="wrap"><div class="promo-card reveal">
 <div class="kicker">Maintenance Plan</div>
 <h2>Maintenance <span class="serif">Every Two Weeks</span></h2>
-<div class="promo-prices"><span>Car <b>$125</b> per visit</span><span>SUV <b>$150</b> per visit</span><span>Truck <b>$175</b> per visit</span></div>
+<div class="promo-prices"><span>Car <b>$106</b> per visit</span><span>SUV <b>$128</b> per visit</span><span>Truck <b>$149</b> per visit</span></div>
 <a class="btn" href="#monthly" style="font-size:16.5px;padding:16px 30px">Build My Maintenance Plan</a>
 </div></div></section>
 
@@ -885,7 +885,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div class="bsec"><div class="bsec-t">Your detail</div>
 <div class="grp-label">Regular Details — clean, shine &amp; protect</div>
 <div class="pick-grid pk">
-<button type="button" class="pick" data-pkg="Maintenance Detail"><div class="ic">🧽</div><div class="t">Maintenance Detail</div><div class="d">Hand wash &amp; interior tidy</div><div class="pr">$125–$175</div></button>
+<button type="button" class="pick" data-pkg="Maintenance Detail"><div class="ic">🧽</div><div class="t">Maintenance Detail</div><div class="d">Hand wash &amp; interior tidy</div><div class="pr">$106–$149</div></button>
 
 <button type="button" class="pick" data-pkg="Platinum Detail"><div class="ic">✨</div><div class="t">Platinum Detail</div><div class="d">3–5 hours · 3-month ceramic protection</div><div class="pr">$249–$349</div></button>
 
@@ -953,9 +953,9 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 
 <div class="qblock"><div class="q-t">Your vehicle</div>
 <div class="qopts">
-<button type="button" class="mchip msize sel" data-size="Car">Car — $125 per visit</button>
-<button type="button" class="mchip msize" data-size="SUV">SUV — $150 per visit</button>
-<button type="button" class="mchip msize" data-size="Full-Size Truck">Full-Size Truck — $175 per visit</button>
+<button type="button" class="mchip msize sel" data-size="Car">Car — $106 per visit</button>
+<button type="button" class="mchip msize" data-size="SUV">SUV — $128 per visit</button>
+<button type="button" class="mchip msize" data-size="Full-Size Truck">Full-Size Truck — $149 per visit</button>
 </div></div>
 
 <div class="qblock"><div class="q-t">Pick your day</div>
@@ -969,7 +969,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <button type="button" class="mchip mday" data-dow="0">Sundays</button>
 </div></div>
 <div class="maint-summary" id="mtSummary"></div>
-<div class="maint-total"><div><div class="mt-per" id="mtPer">$125 per visit · Car</div><div class="mt-mo" id="mtMo">$125<span></span></div></div>
+<div class="maint-total"><div><div class="mt-per" id="mtPer">$106 per visit · Car</div><div class="mt-mo" id="mtMo">$212<span>/month</span></div></div>
 <button type="button" class="btn" id="mtBook">Start My Maintenance Plan</button></div>
 <p class="fine" style="margin-top:14px">Every maintenance visit: hand wash &amp; dry, wheels and calipers cleaned, tires dressed, windows in &amp; out, full interior vacuum, light plastic wipe down of dashboard, door panels &amp; cup holders. Peter confirms your start date when he replies to your booking.</p>
 </div>
@@ -1487,10 +1487,10 @@ document.getElementById('sendBtn').addEventListener('click', function(){
 
 <script>
 // Monthly maintenance plans (v22) — prices set by Peter
-var MAINT_PRICE={"Car":125,"SUV":150,"Full-Size Truck":175};
+var MAINT_PRICE={"Car":106,"SUV":128,"Full-Size Truck":149};
 var MAINT_VEH={"Car":"Car","SUV":"SUV / Truck","Full-Size Truck":"SUV / Truck"};
 var MSEL={size:"Car",freq:2,day:-1,dayName:""};
-var _mtCur=125;
+var _mtCur=106;
 function maintUpd(){
   var pv=MAINT_PRICE[MSEL.size];
   document.getElementById('mtPer').textContent="$"+pv+" per visit · "+MSEL.size;
@@ -1625,7 +1625,7 @@ document.querySelectorAll('.qday').forEach(function(b){
 
 <script>
 // Regular detail prices on the ticket + booking message (v24)
-var PKG_PRICE={"Maintenance Detail":{car:125,suv:150},"Platinum Detail":{car:249,suv:299},"Diamond Detail":{car:349,suv:399}};
+var PKG_PRICE={"Maintenance Detail":{car:106,suv:128},"Platinum Detail":{car:249,suv:299},"Diamond Detail":{car:349,suv:399}};
 var _updP=upd;
 upd=function(){
   _updP();
@@ -1709,7 +1709,7 @@ input.addEventListener('input',function(){
  out.textContent='Priced as: '+c.label;
  if(typeof upd==='function')upd();
 });
-var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175,xl:210},'Platinum Detail':{car:249,suv:299,truck:349,xl:419},'Diamond Detail':{car:349,suv:399,truck:449,xl:539}};
+var PRICES={'Maintenance Detail':{car:106,suv:128,truck:149,xl:179},'Platinum Detail':{car:249,suv:299,truck:349,xl:419},'Diamond Detail':{car:349,suv:399,truck:449,xl:539}};
 var prevUpd=window.upd;
 if(typeof prevUpd==='function'){
  window.upd=function(){
@@ -1740,7 +1740,7 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
 </script>
 <script>
 (function(){
- var PRICES={'Maintenance Detail':{car:125,suv:150,truck:175,xl:210},'Platinum Detail':{car:249,suv:299,truck:349,xl:419},'Diamond Detail':{car:349,suv:399,truck:449,xl:539}};
+ var PRICES={'Maintenance Detail':{car:106,suv:128,truck:149,xl:179},'Platinum Detail':{car:249,suv:299,truck:349,xl:419},'Diamond Detail':{car:349,suv:399,truck:449,xl:539}};
  function show(){
   var pp=PRICES[typeof S!=='undefined'?S.pkg:null];
   var st=document.getElementById('sumText');
