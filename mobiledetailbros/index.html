@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Detail Bros">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Mobile Detail Bros — car detailing. Maintenance and Diamond details, permanent tire coating. Book online.">
+<meta name="description" content="Mobile Detail Bros — car detailing. Maintenance, Platinum and Diamond details, permanent tire coating. Book online.">
 <meta property="og:title" content="Mobile Detail Bros — Car Detailing">
 <meta property="og:description" content="Build your detail in under a minute and text to book.">
 <meta property="og:type" content="website">
@@ -973,7 +973,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div class="maint-summary" id="mtSummary"></div>
 <div class="maint-total"><div><div class="mt-per" id="mtPer">$106 per visit · Car</div><div class="mt-mo" id="mtMo">$212<span>/month</span></div></div>
 <button type="button" class="btn" id="mtBook">Start My Maintenance Plan</button></div>
-<p class="fine" style="margin-top:14px">Every maintenance visit: hand wash &amp; dry, wheels and calipers cleaned, tires dressed, windows in &amp; out, full interior vacuum, light plastic wipe down of dashboard, door panels &amp; cup holders. Peter confirms your start date when he replies to your booking.</p>
+<p class="fine" style="margin-top:14px">Every maintenance visit: hand wash &amp; dry, wheels and calipers cleaned, tires dressed, windows in &amp; out, full interior vacuum including trunk, carpet brushed and finished uniform, floor mats cleaned, door jambs wiped down, light plastic wipe down of dashboard, door panels &amp; cup holders. Peter confirms your start date when he replies to your booking.</p>
 </div>
 </div></section>
 <section id="faq"><div class="wrap">
@@ -1194,9 +1194,9 @@ document.querySelectorAll('#faq details').forEach(function(d){
     var hrs={Morning:9,Midday:12,Afternoon:15}, h=hrs[S.time]||9, dur=2;
     if(S.pkg.indexOf('Diamond')>-1) dur=5;
     if(S.pkg.indexOf('Platinum')>-1) dur=4;
-    if(S.pkg.indexOf('Maintenance Detail')>-1) dur=1;
+    if(S.pkg.indexOf('Maintenance Detail')>-1) dur=2.5;
     var st=new Date(selDate.getFullYear(),selDate.getMonth(),selDate.getDate(),h);
-    var en=new Date(selDate.getFullYear(),selDate.getMonth(),selDate.getDate(),h+dur);
+    var en=new Date(st.getTime()+dur*3600000);
     var ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+icsDT(st),'DTEND:'+icsDT(en),'SUMMARY:Mobile Detail Bros — '+(S.pkg?S.pkg.split(' — ')[0]:'Detail'),'DESCRIPTION:Time window: '+(S.time||'Morning')+'. Exact arrival time is confirmed by Peter by text.','END:VEVENT','END:VCALENDAR'].join('\r\n');
     var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='my-detail.ics'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
@@ -1500,7 +1500,7 @@ function maintUpd(){
   var el=document.getElementById('mtMo'), t0=null;
   function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/450); var v=Math.round(from+(target-from)*p); el.innerHTML="$"+v+"<span>/month</span>"; if(p<1) requestAnimationFrame(step); }
   requestAnimationFrame(step);
-  document.getElementById('mtSummary').textContent="Your plan: "+MSEL.size+" · "+MSEL.freq+"× every two weeks"+(MSEL.dayName?(" · on "+MSEL.dayName):" · tap a day above")+" · $"+pv+" per visit · $"+target+"/month";
+  document.getElementById('mtSummary').textContent="Your plan: "+MSEL.size+" · every two weeks ("+MSEL.freq+" visits a month)"+(MSEL.dayName?(" · on "+MSEL.dayName):" · tap a day above")+" · $"+pv+" per visit · $"+target+"/month";
 }
 document.querySelectorAll('.msize').forEach(function(ch){ ch.addEventListener('click', function(){
   document.querySelectorAll('.msize').forEach(function(x){ x.classList.remove('sel'); });
