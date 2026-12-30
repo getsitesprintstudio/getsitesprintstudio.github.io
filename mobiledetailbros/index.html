@@ -1526,6 +1526,9 @@ document.querySelectorAll('#bkVeh [data-veh]').forEach(function(b){ b.addEventLi
   flowGo(S.pkg ? bsecOf(document.getElementById('calGrid')) : bsecOf(document.querySelector('#board [data-pkg]')));
 }); });
 document.querySelectorAll('#board [data-pkg]').forEach(function(b){ b.addEventListener('click', function(){
+  var veh=document.getElementById('vehInput');
+  if(window._fromPkg && Date.now()-window._fromPkg<2000) return;
+  if(veh && !veh.value.trim()) return;
   flowGo(bsecOf(document.querySelector('.tgl')));
 }); });
 document.querySelectorAll('.qday').forEach(function(b){ b.addEventListener('click', function(){
@@ -1537,9 +1540,7 @@ document.querySelectorAll('#bkTimes .chip').forEach(function(b){ b.addEventListe
   flowGo(bsecOf(document.getElementById('nm')));
   setTimeout(function(){ var nm=document.getElementById('nm'); if(nm&&!nm.value) nm.focus({preventScroll:true}); }, 950);
 }); });
-document.querySelectorAll('.pkg .btn').forEach(function(b){ b.addEventListener('click', function(){
-  flowGo(bsecOf(document.querySelector('.tgl')), 750);
-}); });
+// Book This Detail landing is owned by the vehicle-box handler at end of page.
 </script>
 
 <script>
