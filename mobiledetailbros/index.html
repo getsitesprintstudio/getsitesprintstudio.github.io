@@ -637,7 +637,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 #book .bsec:first-of-type{padding-top:2px!important}
 #extrasList{display:none}
 #extrasList.open{display:block}
-</style></head>
+</style><style>.pkg ul{display:none}.pkg ul.open{display:block}.inc-btn{width:100%;margin:10px 0 4px;padding:12px;border:1.5px solid var(--gold,#c9a227);background:transparent;border-radius:12px;font-weight:800;cursor:pointer;color:inherit}</style></head>
 <body>
 <div id="loader"><div class="l-logo"><span>Mobile&nbsp;</span><span>Detail&nbsp;</span><span>Bros</span></div><div class="l-bar"><i id="lbar"></i></div><div class="l-count"><span id="lcount">0</span>%</div></div>
 <div id="cursor"></div><div class="grain"></div><div class="frame"></div><div id="progress"></div>
@@ -673,7 +673,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <p class="sub">Three levels, one standard: done right, on your schedule.</p>
 </div>
 <div class="pkgs">
-<div class="pkg reveal"><h3>Maintenance Detail</h3><p class="pkg-tag"><em>“Meant to maintain your Platinum or Diamond detail”</em></p><ul><li>Hand wash with spot-free rinse</li>
+<div class="pkg reveal"><h3>Maintenance Detail</h3><p class="pkg-tag"><em>“Meant to maintain your Platinum or Diamond detail”</em></p><button type="button" class="inc-btn">What's Included ▾</button><ul><li>Hand wash with spot-free rinse</li>
 <li>Car shampoo that will not remove waxes or sealants</li>
 <li>Dried with soft microfiber towels</li>
 <li>Windows cleaned inside &amp; out</li>
@@ -686,7 +686,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <li>Hi-gloss tire dressing</li></ul>
 <div class="pkg-prices"><span>Type your vehicle when you book for your exact price</span></div>
 <a class="btn" href="#book">Book This Detail</a></div>
-<div class="pkg reveal"><div class="badge">★ Most Popular</div><h3>Platinum Detail</h3><ul><li>Complete exterior chemical decontamination wash</li>
+<div class="pkg reveal"><div class="badge">★ Most Popular</div><h3>Platinum Detail</h3><button type="button" class="inc-btn">What's Included ▾</button><ul><li>Complete exterior chemical decontamination wash</li>
 <li>Thorough exterior hand wash</li>
 <li>Bug detail — chemical removal of bug remains</li>
 <li>Road tar, sap &amp; bird dropping removal</li>
@@ -708,7 +708,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <li>Makeup removal</li>
 <li>Hi-gloss tire dressing</li></ul>
 <div class="pkg-prices"><span>Type your vehicle when you book for your exact price</span></div><a class="btn" href="#book">Book This Detail</a></div>
-<div class="pkg hot reveal"><div class="badge">Most Complete</div><h3>Diamond Detail</h3><ul><li>Complete exterior chemical decontamination wash</li>
+<div class="pkg hot reveal"><div class="badge">Most Complete</div><h3>Diamond Detail</h3><button type="button" class="inc-btn">What's Included ▾</button><ul><li>Complete exterior chemical decontamination wash</li>
 <li>Rust and iron remover applied to the whole vehicle</li>
 <li>All water spots on the windows removed</li>
 <li>Synthetic clay bar treatment — removes roughness, overspray &amp; contaminants</li>
@@ -1798,4 +1798,4 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
 <script>
 (function(){var b=document.getElementById('extrasBtn'),a=document.getElementById('extrasList');if(!b||!a)return;b.addEventListener('click',function(){var open=a.classList.contains('open');a.classList.toggle('open',!open);b.textContent=open?'See Add-Ons':'Hide Add-Ons';});})();
 </script>
-<script>(function(){var btn=document.querySelector('[data-name^="Minor Scratch Removal"]');if(!btn)return;var n=1;var box=document.createElement('div');box.style.cssText='display:none;align-items:center;gap:14px;margin:8px 0 4px;font-weight:700';box.innerHTML='<span>How many scratches?</span><button type="button" id="scrMinus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">−</button><span id="scrCount" style="font-size:18px;min-width:20px;text-align:center">1</span><button type="button" id="scrPlus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">+</button><span id="scrTotal">$30</span>';btn.after(box);function sync(){document.getElementById('scrCount').textContent=n;document.getElementById('scrTotal').textContent='$'+(30*n);btn.dataset.price=30*n;btn.dataset.name='Minor Scratch Removal ('+n+(n===1?' scratch':' scratches')+')';btn.innerHTML='Minor Scratch Removal · <span class="p">$30 per scratch</span>';if(typeof S!=='undefined'){S.addons=S.addons.filter(function(a){return a.indexOf('Minor Scratch')!==0});if(btn.classList.contains('sel'))S.addons.push(btn.dataset.name);}if(typeof upd==='function')upd();}btn.addEventListener('click',function(){setTimeout(function(){box.style.display=btn.classList.contains('sel')?'flex':'none';sync();},0)});box.querySelector('#scrMinus').onclick=function(){if(n>1)n--;sync()};box.querySelector('#scrPlus').onclick=function(){if(n<10)n++;sync()};})();</script><script>(function(){document.querySelectorAll('.pkg .btn[href="#book"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var card=a.closest('.pkg');var name=card?card.querySelector('h3').textContent.trim():'';var pick=document.querySelector('#board [data-pkg="'+name+'"]');if(pick&&!pick.classList.contains('sel'))pick.click();var veh=document.getElementById('vehInput');setTimeout(function(){var y=veh.getBoundingClientRect().top+window.pageYOffset-140;window.scrollTo({top:y,behavior:'smooth'});setTimeout(function(){veh.focus({preventScroll:true});},650);},30);});});})();</script></body></html>
+<script>(function(){var btn=document.querySelector('[data-name^="Minor Scratch Removal"]');if(!btn)return;var n=1;var box=document.createElement('div');box.style.cssText='display:none;align-items:center;gap:14px;margin:8px 0 4px;font-weight:700';box.innerHTML='<span>How many scratches?</span><button type="button" id="scrMinus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">−</button><span id="scrCount" style="font-size:18px;min-width:20px;text-align:center">1</span><button type="button" id="scrPlus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">+</button><span id="scrTotal">$30</span>';btn.after(box);function sync(){document.getElementById('scrCount').textContent=n;document.getElementById('scrTotal').textContent='$'+(30*n);btn.dataset.price=30*n;btn.dataset.name='Minor Scratch Removal ('+n+(n===1?' scratch':' scratches')+')';btn.innerHTML='Minor Scratch Removal · <span class="p">$30 per scratch</span>';if(typeof S!=='undefined'){S.addons=S.addons.filter(function(a){return a.indexOf('Minor Scratch')!==0});if(btn.classList.contains('sel'))S.addons.push(btn.dataset.name);}if(typeof upd==='function')upd();}btn.addEventListener('click',function(){setTimeout(function(){box.style.display=btn.classList.contains('sel')?'flex':'none';sync();},0)});box.querySelector('#scrMinus').onclick=function(){if(n>1)n--;sync()};box.querySelector('#scrPlus').onclick=function(){if(n<10)n++;sync()};})();</script><script>(function(){document.querySelectorAll('.pkg .btn[href="#book"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var card=a.closest('.pkg');var name=card?card.querySelector('h3').textContent.trim():'';var pick=document.querySelector('#board [data-pkg="'+name+'"]');if(pick&&!pick.classList.contains('sel'))pick.click();var veh=document.getElementById('vehInput');setTimeout(function(){var y=veh.getBoundingClientRect().top+window.pageYOffset-140;window.scrollTo({top:y,behavior:'smooth'});setTimeout(function(){veh.focus({preventScroll:true});},650);},30);});});})();</script><script>(function(){document.querySelectorAll('.inc-btn').forEach(function(b){b.addEventListener('click',function(){var ul=b.nextElementSibling;var open=ul.classList.toggle('open');b.textContent=open?"Hide What's Included ▴":"What's Included ▾";});});})();</script></body></html>
