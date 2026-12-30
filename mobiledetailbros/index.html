@@ -661,7 +661,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <h1>Mobile<br><span class="out">Detail</span> <span class="serif">Bros.</span></h1>
 <p class="lede">Show-car results, done right in Clarksville, Tennessee. Build your detail below in under a minute, send your booking, and we handle the rest.</p>
 <div class="badge-rot"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">MOBILE DETAIL BROS • </textPath></text><text x="60" y="68" text-anchor="middle" class="c">★</text></svg></div>
-<div class="cta-row"><a class="btn" href="#book">Build My Detail</a></div>
+<div class="cta-row"><a class="btn" href="#book">Build My Detail</a><a class="btn ghost" href="https://goo.gl/maps/R3Roq7u4iAe2pqEC8" target="_blank" rel="noopener">★ Google Reviews</a></div>
 <div class="chips"><span><b>◆</b> Reliable</span><span><b>◆</b> Friendly</span><span><b>◆</b> Professional</span><span><b>◆</b> Experienced</span></div>
 </div><div class="scrolldown">SCROLL ▼</div></header>
 <div class="marquee"><div class="track">
@@ -734,7 +734,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <div class="pkg-prices"><span>Type your vehicle when you book for your exact price</span></div><a class="btn" href="#book">Book This Detail</a></div>
 </div></div></section>
 
-<section id="lineup"><div class="bignum">01</div><div class="wrap">
+<section id="lineup"><div class="bignum">02</div><div class="wrap">
 <div class="kicker">The Lineup</div><h2>Some Of The Cars We Have <span class="serif">Detailed</span></h2>
 <p class="sub">Straight from our Instagram — real customers, real results. Swipe through.</p>
 </div>
@@ -890,7 +890,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 
 <button type="button" class="pick" data-pkg="Platinum Detail"><div class="ic">✨</div><div class="t">Platinum Detail</div><div class="d">3–5 hours · 3-month ceramic protection</div><div class="pr">$249–$349</div></button>
 
-<button type="button" class="pick" data-pkg="Diamond Detail"><div class="ic">💎</div><div class="t">Diamond Detail</div><div class="d">The full treatment</div><div class="pr">$349–$449</div></button>
+<button type="button" class="pick" data-pkg="Diamond Detail"><div class="ic">💎</div><div class="t">Diamond Detail</div><div class="d">4–6 hours · The full treatment</div><div class="pr">$349–$449</div></button><p style="font-size:13px;color:var(--mut);margin:6px 2px 0">Extra Large vehicles (bigger than an F-150) +20%</p>
 </div>
 
 <div class="pick-grid" style="margin-top:12px">
@@ -988,7 +988,7 @@ footer .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 <section class="cta-sec"><div class="wrap">
 <div class="kicker">Book Your Detail</div><h2>Ready When <span class="serif">You Are.</span></h2>
 <p>Build your detail in under a minute. One booking request, and your car is on the schedule.</p>
-<div class="cta-row"><a class="btn" href="#book">Build My Detail</a></div>
+<div class="cta-row"><a class="btn" href="#book">Build My Detail</a><a class="btn ghost" href="https://goo.gl/maps/R3Roq7u4iAe2pqEC8" target="_blank" rel="noopener">★ Google Reviews</a></div>
 </div></section>
 
 
@@ -1775,4 +1775,4 @@ document.getElementById('sendBtn').addEventListener('click',function(e){
 <script>
 (function(){var b=document.getElementById('extrasBtn'),a=document.getElementById('extrasList');if(!b||!a)return;b.addEventListener('click',function(){var open=a.classList.contains('open');a.classList.toggle('open',!open);b.textContent=open?'See Add-Ons':'Hide Add-Ons';});})();
 </script>
-<script>(function(){var btn=document.querySelector('[data-name^="Minor Scratch Removal"]');if(!btn)return;var n=1;var box=document.createElement('div');box.style.cssText='display:none;align-items:center;gap:14px;margin:8px 0 4px;font-weight:700';box.innerHTML='<span>How many scratches?</span><button type="button" id="scrMinus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">−</button><span id="scrCount" style="font-size:18px;min-width:20px;text-align:center">1</span><button type="button" id="scrPlus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">+</button><span id="scrTotal">$30</span>';btn.after(box);function sync(){document.getElementById('scrCount').textContent=n;document.getElementById('scrTotal').textContent='$'+(30*n);btn.dataset.price=30*n;btn.dataset.name='Minor Scratch Removal ('+n+(n===1?' scratch':' scratches')+')';btn.innerHTML='Minor Scratch Removal · <span class="p">$30 per scratch</span>';if(typeof S!=='undefined'){S.addons=S.addons.filter(function(a){return a.indexOf('Minor Scratch')!==0});if(btn.classList.contains('sel'))S.addons.push(btn.dataset.name);}if(typeof upd==='function')upd();}btn.addEventListener('click',function(){setTimeout(function(){box.style.display=btn.classList.contains('sel')?'flex':'none';sync();},0)});box.querySelector('#scrMinus').onclick=function(){if(n>1)n--;sync()};box.querySelector('#scrPlus').onclick=function(){if(n<10)n++;sync()};})();</script></body></html>
+<script>(function(){var btn=document.querySelector('[data-name^="Minor Scratch Removal"]');if(!btn)return;var n=1;var box=document.createElement('div');box.style.cssText='display:none;align-items:center;gap:14px;margin:8px 0 4px;font-weight:700';box.innerHTML='<span>How many scratches?</span><button type="button" id="scrMinus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">−</button><span id="scrCount" style="font-size:18px;min-width:20px;text-align:center">1</span><button type="button" id="scrPlus" style="width:38px;height:38px;border-radius:50%;border:0;background:#141419;color:#fff;font-size:20px;cursor:pointer">+</button><span id="scrTotal">$30</span>';btn.after(box);function sync(){document.getElementById('scrCount').textContent=n;document.getElementById('scrTotal').textContent='$'+(30*n);btn.dataset.price=30*n;btn.dataset.name='Minor Scratch Removal ('+n+(n===1?' scratch':' scratches')+')';btn.innerHTML='Minor Scratch Removal · <span class="p">$30 per scratch</span>';if(typeof S!=='undefined'){S.addons=S.addons.filter(function(a){return a.indexOf('Minor Scratch')!==0});if(btn.classList.contains('sel'))S.addons.push(btn.dataset.name);}if(typeof upd==='function')upd();}btn.addEventListener('click',function(){setTimeout(function(){box.style.display=btn.classList.contains('sel')?'flex':'none';sync();},0)});box.querySelector('#scrMinus').onclick=function(){if(n>1)n--;sync()};box.querySelector('#scrPlus').onclick=function(){if(n<10)n++;sync()};})();</script><script>(function(){document.querySelectorAll('.pkg .btn[href="#book"]').forEach(function(a){a.addEventListener('click',function(){var card=a.closest('.pkg');var name=card?card.querySelector('h3').textContent.trim():'';setTimeout(function(){var pick=document.querySelector('#board [data-pkg="'+name+'"]');if(pick&&!pick.classList.contains('sel'))pick.click();},50);});});})();</script></body></html>
